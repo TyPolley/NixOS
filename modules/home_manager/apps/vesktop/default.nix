@@ -169,16 +169,19 @@ flake.homeModules.hmVesktop = { inputs, pkgs, config, ... }:
                 };
             };
             };
-                vencord.themes = {
-                "NotAnotherAnimeTheme.css" = ''
-                @import url("https://puckzxz.github.io/NotAnotherAnimeTheme/build/v3/naat.v3.css");
+            #     vencord.themes = {
+            #     "NotAnotherAnimeTheme.css" = ''
+            #     @import url("https://puckzxz.github.io/NotAnotherAnimeTheme/build/v3/naat.v3.css");
 
-                :root {
-                    --theme-background-image: url("https://i.imgur.com/g8wXX43.jpeg");
-                    --transparency: 0.15;
-                }
-                '';
-            };
+            #     :root {
+            #         --theme-background-image: url("https://i.imgur.com/g8wXX43.jpeg");
+            #         --transparency: 0.15;
+            #     }
+            #     '';
+            # };
+
+            vencord.themes."NotAnotherAnimeTheme.css" =
+                builtins.readFile ./themes/NotAnotherAnimeTheme.css;
         };
     };
 }

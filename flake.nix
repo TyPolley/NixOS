@@ -3,24 +3,8 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
     flake-parts.url = "github:hercules-ci/flake-parts";
-
     import-tree.url = "github:vic/import-tree";
-
-    wrapper-modules.url = "github:BirdeeHub/nix-wrapper-modules";
-
     vscode-server.url = "github:nix-community/nixos-vscode-server";
-
-    # KDE Plasma Specific
-    # kwin-effects-forceblur = {
-    #   url = "github:taj-ny/kwin-effects-forceblur";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
-
-    # quickshell = {
-    #   # add ?ref=<tag> to track a tag
-    #   url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
 
     spicetify-nix = {
       url = "github:Gerg-L/spicetify-nix/24.11";
@@ -52,10 +36,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
-
   };
 
-  outputs = inputs@{ flake-parts, import-tree, noctalia , home-manager , plasma-manager , ... }:
+  outputs = inputs:
     inputs.flake-parts.lib.mkFlake
       { inherit inputs; }
       (inputs.import-tree ./modules);

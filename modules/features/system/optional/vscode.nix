@@ -1,16 +1,9 @@
-# modules/nixos/apps/vscode-server/default.nix
-{ self, inputs, ... }: {
-    flake.nixosModules.sysCode = { inputs, pkgs, ... }:
+{ ... }: {
+  flake.nixosModules.sysCode = { inputs, ... }: {
+    imports = [
+      inputs.vscode-server.nixosModules.default
+    ];
 
-    {
-        imports = [
-            inputs.vscode-server.nixosModules.default
-        ];
-
-        services.vscode-server.enable = true;
-
-        environment.systemPackages = with pkgs; [
-            vscode
-        ];
-    };
+    services.vscode-server.enable = true;
+  };
 }

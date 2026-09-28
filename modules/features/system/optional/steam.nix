@@ -1,8 +1,5 @@
-{ self, inputs, ... }:
-
-{
+{ ... }: {
   flake.nixosModules.sysSteam = { pkgs, ... }: {
-
     hardware.graphics = {
       enable = true;
       enable32Bit = true;
@@ -22,9 +19,7 @@
       protonup-qt
     ];
 
-    environment.sessionVariables = {
-      STEAM_EXTRA_COMPAT_TOOLS_PATHS =
-        "$HOME/.steam/root/compatibilitytools.d";
-    };
+    environment.sessionVariables.STEAM_EXTRA_COMPAT_TOOLS_PATHS =
+      "$HOME/.steam/root/compatibilitytools.d";
   };
 }

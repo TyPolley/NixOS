@@ -7,12 +7,14 @@
                 #System Basics
                 NumidiumHardware
                 sysAudio
+                sysBluetooth
                 sysBoot
                 sysLocale
                 sysNetworking
                 sysNix
                 sysServices
                 sysUsers
+                
 
                 #System optionals
                 sysDesktop
@@ -21,7 +23,7 @@
                 sysDesktopPackages
                 sysPrinting           
                 sysSteam
-                sysNumidiumSteam         
+                sysNumidiumNvidia         
                 sysVirtualization
                 sysSDDM
                 sysWireguardClient

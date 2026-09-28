@@ -31,6 +31,17 @@
 
         networking.firewall.allowedTCPPorts = [ 22 25565 24454 ];
 
+        # networking.firewall = {
+        # # Minecraft
+        # allowedTCPPorts = [ 25565 ];
+
+        # # Simple Voice Chat, if 24454 is what you're using it for
+        # allowedUDPPorts = [ 24454 ];
+
+        # # SSH is accessible only through WireGuard.
+        # interfaces.wg0.allowedTCPPorts = [ 22 ];
+        # };
+
         modules.ssh.enable = true;
         modules.wireguard.enable = true;
 
