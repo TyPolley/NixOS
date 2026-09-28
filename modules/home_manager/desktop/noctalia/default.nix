@@ -8,6 +8,7 @@
 
     programs.noctalia-shell = {
       enable = true;
+      systemd.enable = true;
 
       settings = {
         settingsVersion = 0;
@@ -67,8 +68,8 @@
           contentPadding = 2;
           fontScale = 1.1;
           enableExclusionZoneInset = true;
-          backgroundOpacity = 0.93;
-          useSeparateOpacity = false;
+          backgroundOpacity = 0.0;
+          useSeparateOpacity = true;
           marginVertical = 4;
           marginHorizontal = 4;
           frameThickness = 8;
@@ -243,6 +244,7 @@
         idle.enabled = false;
 
         general = {
+          avatarImage = "../../../../assets/Emil3.png";
           lockOnSuspend = false;
           enableBlurBehind = false;
           showScreenCorners = false;
@@ -284,26 +286,34 @@
 
 # ---------------------------------------------------------------
 
-    systemd.user.services.noctalia-shell = {
-      Unit = {
-        Description = "Noctalia Shell";
-        After = [ 
-          "graphical-session.target"
-          "plasma-plasmashell.service" 
-        ];
-        PartOf = [ "graphical-session.target" ];
-      };
+    # systemd.user.services.noctalia-shell = {
+    #   Unit = {
+    #     Description = "Noctalia Shell";
+    #     After = [ 
+    #       "graphical-session.target"
+    #       "plasma-plasmashell.service" 
+    #     ];
+    #     PartOf = [ "graphical-session.target" ];
+    #   };
       
-      Service = {
-        ExecStart = "${inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/noctalia-shell";
-        Restart = "on-failure";
-        RestartSec = 2;
-      };
+    #   Service = {
+    #     ExecStart = "${inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/noctalia-shell";
+    #     Restart = "on-failure";
+    #     RestartSec = 2;
+    #   };
 
-      Install = {
-        WantedBy = [ "graphical-session.target" ];
-      };
-    };
+    #   Install = {
+    #     WantedBy = [ "graphical-session.target" ];
+    #   };
+    # };
+    # xdg.configFile."autostart/noctalia-shell.desktop".text = ''
+    #   [Desktop Entry]
+    #   Type=Application
+    #   Name=Noctalia Shell
+    #   Exec=noctalia-shell
+    #   Terminal=false
+    #   X-KDE-autostart-after=panel
+    #   X-KDE-StartupNotify=false
+    # '';
   };
 }
-

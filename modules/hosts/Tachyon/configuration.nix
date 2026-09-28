@@ -14,7 +14,11 @@
                 sysServices
                 sysUsers
 
+                # Wireguard Client
+                sysWireguardClient
+
                 #System optionals
+                sysCode
                 sysDesktop
                 sysLanguage
                 sysBasePackages
@@ -24,6 +28,8 @@
                 sysTachyonSteam         
                 sysVirtualization
                 sysSDDM
+                sysAniCli
+                
 
             ];
 
@@ -36,6 +42,11 @@
         home-manager.extraSpecialArgs = { inherit self inputs; };
 
         home-manager.users.yharnam = self.homeModules.TachyonHome;
+
+        modules.wireguardClient = {
+            enable = true;
+            address = "10.100.0.3/24";
+        };
 
     };
 }

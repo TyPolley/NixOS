@@ -4,7 +4,7 @@
       self.homeModules.hmSpotify
       self.homeModules.hmVesktop
       self.homeModules.hmFirefox
-      self.homeModules.hmQuickshell
+      #self.homeModules.hmQuickshell
       self.homeModules.hmNoctalia
       self.homeModules.hmGit
       self.homeModules.hmKDE

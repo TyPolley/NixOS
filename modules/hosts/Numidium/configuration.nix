@@ -24,6 +24,7 @@
                 sysNumidiumSteam         
                 sysVirtualization
                 sysSDDM
+                sysWireguardClient
 
             ];
 
@@ -46,6 +47,11 @@
         home-manager.extraSpecialArgs = { inherit self inputs; };
 
         home-manager.users.yharnam = self.homeModules.NumidiumHome;
+
+        modules.wireguardClient = {
+            enable = true;
+            address = "10.100.0.2/24";
+        };
 
     };
 }

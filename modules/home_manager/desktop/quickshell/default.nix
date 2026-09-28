@@ -1,5 +1,5 @@
 { self, ... }: {
-
+    #Renable quickshell input
     flake.homeModules.hmQuickshell = { inputs, ... }:
     {
         home.packages = [

@@ -2,6 +2,10 @@
 
 {
   flake.nixosModules.sysTachyonSteam = { config, pkgs, ... }: {
+
+    hardware.bluetooth.enable = true;
+    hardware.bluetooth.powerOnBoot = true;
+
     boot.initrd.kernelModules = [ "nvidia" ];
     boot.blacklistedKernelModules = [ "nouveau" ];
 
