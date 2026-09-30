@@ -15,7 +15,9 @@
                 sysUsers
 
                 #System optionals
+                sysCode
                 sysDesktop
+                sysCompatibility
                 sysLanguage
                 sysBasePackages
                 sysDesktopPackages
@@ -24,6 +26,7 @@
                 sysNumidiumSteam         
                 sysVirtualization
                 sysSDDM
+                sysAniCli
 
             ];
 

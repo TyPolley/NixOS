@@ -12,6 +12,7 @@
       r2modman
       obs-studio
       discord
+      # filelight
     ];
   };
 }
