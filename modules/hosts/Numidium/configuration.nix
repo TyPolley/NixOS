@@ -17,7 +17,9 @@
                 
 
                 #System optionals
+                sysCode
                 sysDesktop
+                sysCompatibility
                 sysLanguage
                 sysBasePackages
                 sysDesktopPackages
@@ -27,6 +29,7 @@
                 sysVirtualization
                 sysSDDM
                 sysWireguardClient
+                sysAniCli
 
             ];
 

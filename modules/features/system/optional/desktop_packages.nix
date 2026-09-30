@@ -11,6 +11,7 @@
 
       # Keep in case of vesktop failure
       discord
+      # filelight
     ];
   };
 }

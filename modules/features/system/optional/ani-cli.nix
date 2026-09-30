@@ -9,6 +9,7 @@
         version = "unstable";
         
         #if upstream changes, you might need a new hash
+
         src = pkgs.fetchFromGitHub {
           owner = "pystardust";
           repo = "ani-cli";
@@ -46,6 +47,13 @@
     in
     {
       environment.systemPackages = with pkgs; [
+        git
+        vim
+        wget
+        comma
+        yt-dlp
+        ffmpeg
+
         ani-cli
       ];
     };
